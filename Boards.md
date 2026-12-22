@@ -15,7 +15,7 @@ The keychain with a square 1.44" screen.
 - Five pins on its header: IO1, IO6, IO7, IO20, IO21 (digital, PWM; IO1 reads analog).
 - Wi-Fi, Bluetooth, and ESP-NOW radio between boards.
 - Blocks: Pins, Engines (I2C, UART, SPI, PWM, buzzer), Timers, Display, Sprites, Sound (a buzzer on a pin),
-  Sensor (the buttons), Wireless, Console.
+  Sensor (the buttons), Wireless, Network, Messages, JSON, QR code, Console.
 
 ## 1.28 BOX (SpotPear S3-1.28 LCD BOX)
 
@@ -26,7 +26,8 @@ A round box with a 1.28" touch screen.
 - Seven pins: P14, P9, TX, RX, P13, P11, P10.
 - Wi-Fi, Bluetooth, ESP-NOW.
 - Blocks: Pins, Engines, Display, Sprites, Animation, Touch (taps and gestures), Sensors, Sound, Sound files,
-  Microphone, Power (battery), Board, Timers, Console.
+  Microphone, Power (battery), Board, Network, Messages, JSON, QR code, Pictures, Images, Timers,
+  Console.
 
 ## 1.43 AMOLED (SpotPear S3-1.43 AMOLED)
 
@@ -35,21 +36,25 @@ A round 1.43" AMOLED touch screen.
 - ESP32-S3, a 466 × 466 round AMOLED touch screen, a speaker and microphones, a battery, one button, an LED.
 - No user pins.
 - Wi-Fi, Bluetooth, ESP-NOW.
-- Blocks: Display, Sprites, Animation, Touch, Sensors, Sound, Sound files, Microphone, Power, Board, Timers,
-  Console.
+- Blocks: Display, Sprites, Animation, Touch, Sensors, Sound, Sound files, Microphone, Power, Board, Network,
+  Messages, JSON, QR code, Pictures, Images, Timers, Console.
 
 ## AI Dog (SpotPear ESP32-S3 AI Dog), work in progress
 
 A small robot dog with four legs and an OLED face. Its support was written before the dog could be tried: the
 device library labels it "Work in progress", and there is no firmware for it in the editor yet.
 
-- ESP32-S3, a 128 × 64 one-colour OLED screen, four leg servos, a speaker, a battery, the BOOT button.
+- ESP32-S3, a 128 × 64 one-colour OLED screen, four leg servos and a tail servo, a microphone, a speaker, a battery.
+- A touch button, the BOOT button, four colour lights and a status LED.
+- Dogs differ. The dog finds out which screen it has (1.3 or 0.96 inch); choose the screen in the Board settings if the
+  picture looks wrong, and its direction and the optional fan there too.
 - No user pins.
 - Wi-Fi, Bluetooth, ESP-NOW.
 - The screen has one colour: drawings in a colour light its pixels, black and very dark colours leave them off,
   and costumes and backdrops are turned into black and white dots.
-- Blocks: Display, Sprites, Animation, Legs (poses, walking, waving, each leg's angle), Sound, Sound files,
-  Power, Board, Timers, Console.
+- Blocks: Display, Sprites, Animation, Legs (poses, walking, waving, the tail, each leg's angle), Lights, Sound,
+  Sound files, Microphone, Power, Board (the touch button and the fan too), Network, Messages, JSON, QR code,
+  Pictures, Images, Timers, Console.
 
 ## ESP32-C3 SuperMini (MakerGO ESP32-C3 SuperMini)
 
@@ -64,7 +69,26 @@ try it on the board: tell us how it goes.
   connect; the editor sees other software and offers to install the MakerBlocks firmware. If it cannot reach the
   board, hold BOOT, press and release RESET, release BOOT, and connect again.
 - Blocks: Pins, Engines (I2C, UART, SPI, PWM, buzzer), Timers, LED, Sound (a buzzer on a pin), Sensor (the BOOT
-  button), Wireless, Console.
+  button), Wireless, Network, Messages, JSON, Console.
+
+## ESP32-P4 WIFI6 DEV KIT (Waveshare ESP32-P4-WIFI6-DEV-KIT)
+
+A fast ESP32-P4 board with connectors for a touch display and a camera. Work in progress: the editor has its blocks,
+but its firmware has not been tried on a board yet, so the editor does not install it.
+
+- ESP32-P4, chip version 3 only for now (a board with a version 1 chip is refused with a message), 32 MB of PSRAM,
+  16 MB of flash, the BOOT button, a reset button, a microSD slot, a speaker connector, a headphone jack and a
+  microphone. The Wi-Fi chip on the board (ESP32-C6) is not used, so there is no Wi-Fi or Bluetooth.
+- Connect the USB socket marked USB TO UART.
+- DISPLAY connector: Waveshare's 7-DSI-TOUCH-A or 10.1-DSI-TOUCH-A touch display. The touch blocks give every finger.
+- CAMERA connector: a Raspberry Pi Camera Module 1, 2 or 3. The picture is an image, which the Images blocks take.
+- Twenty-six pins on the 40-pin header (digital, PWM; IO20 to IO23, IO53 and IO54 read analog). IO7 and IO8 are the
+  board's I2C bus, shared with the display, the camera and the audio chip; IO53 switches the speaker amplifier too.
+- Files on the microSD card start with `/sd/`, for example `/sd/photo.bmp`.
+- AI vision blocks find faces, hands with their gesture (one to five fingers, thumb up, thumb down, ok, call me) and QR
+  codes in an image. They run on the board itself: no picture leaves it.
+- Blocks: Pins, Engines, Display, Touch, Camera, Images, AI vision, Sprites, Animation, Sound, Sound files, Microphone, SD card,
+  Sensor (the BOOT button), JSON, QR code, Timers, Console.
 
 ## BBC micro:bit (V1 and V2)
 
